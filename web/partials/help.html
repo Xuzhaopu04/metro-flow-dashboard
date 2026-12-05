@@ -20,9 +20,9 @@
           <tr><td>当前秒乘降量</td><td>当前 1 秒窗口内进站 + 出站的 passengers 之和，每秒清零重算</td></tr>
           <tr><td>区间累计</td><td>查询页对所选时间范围的逐秒/分钟/小时点求和，是前端汇总，不等于“今日累计”</td></tr>
           <tr><td>今日累计</td><td>查询页顶部“今日汇总”，来自 /api/summary/today，起点为项目时区当日 0 点</td></tr>
-          <tr><td>方向</td><td>进站/出站由契约 v1.3 提供；计算端双写完成前为 null，页面显示“—”，不拿合计顶替</td></tr>
+          <tr><td>方向</td><td>进站、出站分开计入，来源是事件的 event_type；某一方向缺数据时为 null，页面显示“—”，不拿合计顶替</td></tr>
           <tr><td>活跃站点</td><td>当前窗口内有数据的站点数</td></tr>
-          <tr><td>迟到</td><td>事件时间早于窗口起点 2 秒以上，只计数，不计入客流</td></tr>
+          <tr><td>迟到</td><td>事件时间早于窗口起点 2 秒及以上（正好 2 秒也算），只计数，不计入客流</td></tr>
           <tr><td>非法</td><td>缺必填字段、类型不对、JSON 解析失败</td></tr>
           <tr><td>排行与趋势</td><td>排行取最近 5 分钟累计降序；趋势与查询支持秒/分钟/小时粒度，最多回溯 60 分钟或今日</td></tr>
         </tbody>
@@ -60,7 +60,7 @@
         <details><summary>告警阈值在哪里改？</summary>
           <p>改环境变量 ALERT_THRESHOLD 后重启服务端；页面直接使用接口下发的值。</p></details>
         <details><summary>能看到进站和出站分开统计吗？</summary>
-          <p>接口已支持 direction=in / out；计算端双写完成前返回 null，页面显示“—”，不会把合计拆成进站或出站。</p></details>
+          <p>可以。查询页“方向”切换进站或出站，接口按 direction=in / out 返回；某一方向缺数据时为 null，页面显示“—”，不会把合计拆成进站或出站。</p></details>
       </div>
       <h4>接口入口</h4>
       <div class="links">
